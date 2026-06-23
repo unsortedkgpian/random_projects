@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AI Job Applier — Options</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="topbar">
+    <img src="../../icons/icon48.png" alt="" />
+    <b>AI Job Applier — Setup</b>
+    <span id="globalStatus" class="status"></span>
+  </div>
+
+  <div class="wrap">
+    <!-- AI + Sources -->
+    <div class="card">
+      <h2>AI &amp; sources</h2>
+      <p class="hint">Your Gemini key powers tailored answers and embeddings. GitHub + resume are the
+        knowledge base the answers are grounded in. Everything stays in your browser.</p>
+      <div class="grid">
+        <label class="field full"><span>Gemini API key</span>
+          <input type="password" id="f-geminiApiKey" placeholder="AIza…" autocomplete="off" />
+        </label>
+        <label class="field"><span>Generation model</span>
+          <input type="text" id="f-geminiModel" placeholder="gemini-2.0-flash" />
+        </label>
+        <label class="field"><span>Embedding model</span>
+          <input type="text" id="f-embedModel" placeholder="text-embedding-004" />
+        </label>
+        <label class="field"><span>GitHub username</span>
+          <input type="text" id="f-githubUsername" placeholder="your-handle" />
+        </label>
+        <label class="field"><span>GitHub token <small class="note">(optional)</small></span>
+          <input type="password" id="f-githubToken" placeholder="ghp_… for private/pinned repos" autocomplete="off" />
+        </label>
+        <label class="field"><span>Auto-sync every (hours)</span>
+          <input type="number" id="f-syncIntervalHours" min="1" max="168" />
+        </label>
+        <label class="field inline" style="align-items:center;margin-top:18px">
+          <input type="checkbox" id="f-includeForks" /> <span>Index forked repos too</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Resume -->
+    <div class="card">
+      <h2>Resume</h2>
+      <p class="hint">Upload your resume (PDF or text). Gemini extracts the text for the knowledge base
+        and pre-fills your profile below. The file is also re-used to fill resume-upload fields on forms.</p>
+      <input type="file" id="resumeFile" accept=".pdf,.txt,.md,.doc,.docx,application/pdf,text/plain" />
+      <div class="resume-name" id="resumeName"></div>
+      <div class="status" id="resumeStatus" style="margin-top:6px"></div>
+    </div>
+
+    <!-- Profile -->
+    <div class="card">
+      <h2>Profile</h2>
+      <p class="hint">Used to auto-fill standard application fields. Anything left blank is simply skipped.</p>
+      <div class="grid">
+        <label class="field"><span>First name</span><input id="f-firstName" /></label>
+        <label class="field"><span>Last name</span><input id="f-lastName" /></label>
+        <label class="field"><span>Email</span><input id="f-email" type="email" /></label>
+        <label class="field"><span>Phone</span><input id="f-phone" type="tel" /></label>
+        <label class="field full"><span>Address line</span><input id="f-addressLine" /></label>
+        <label class="field"><span>City</span><input id="f-city" /></label>
+        <label class="field"><span>State / Province</span><input id="f-state" /></label>
+        <label class="field"><span>Postal code</span><input id="f-postalCode" /></label>
+        <label class="field"><span>Country</span><input id="f-country" /></label>
+        <label class="field"><span>LinkedIn URL</span><input id="f-linkedin" /></label>
+        <label class="field"><span>GitHub URL</span><input id="f-github" /></label>
+        <label class="field"><span>Portfolio URL</span><input id="f-portfolio" /></label>
+        <label class="field"><span>Website URL</span><input id="f-website" /></label>
+        <label class="field"><span>Current title</span><input id="f-currentTitle" /></label>
+        <label class="field"><span>Current company</span><input id="f-currentCompany" /></label>
+        <label class="field"><span>Years of experience</span><input id="f-yearsExperience" /></label>
+        <label class="field"><span>Work authorization</span><input id="f-workAuthorization" placeholder="e.g. Authorized to work in the US" /></label>
+        <label class="field"><span>Requires visa sponsorship?</span>
+          <select id="f-requireSponsorship"><option value="">—</option><option value="false">No</option><option value="true">Yes</option></select>
+        </label>
+        <label class="field"><span>Willing to relocate?</span>
+          <select id="f-willRelocate"><option value="">—</option><option value="true">Yes</option><option value="false">No</option></select>
+        </label>
+        <label class="field"><span>Salary expectation</span><input id="f-salaryExpectation" /></label>
+        <label class="field"><span>Notice period</span><input id="f-noticePeriod" /></label>
+        <label class="field"><span>Pronouns</span><input id="f-pronouns" /></label>
+        <label class="field full"><span>Skills <small class="note">(comma-separated)</small></span><input id="f-skills" placeholder="Python, React, AWS…" /></label>
+        <label class="field full"><span>Professional summary</span><textarea id="f-summary"></textarea></label>
+      </div>
+      <details style="margin-top:12px">
+        <summary class="muted">Voluntary EEO / demographic answers (optional)</summary>
+        <div class="grid" style="margin-top:10px">
+          <label class="field"><span>Gender</span><input id="f-gender" /></label>
+          <label class="field"><span>Race / ethnicity</span><input id="f-race" /></label>
+          <label class="field"><span>Veteran status</span><input id="f-veteranStatus" /></label>
+          <label class="field"><span>Disability status</span><input id="f-disabilityStatus" /></label>
+        </div>
+      </details>
+    </div>
+
+    <!-- Behavior -->
+    <div class="card">
+      <h2>Behavior</h2>
+      <div class="grid">
+        <label class="field inline" style="align-items:center">
+          <input type="checkbox" id="f-autoSubmit" />
+          <span>Submit automatically (skip the review countdown)</span>
+        </label>
+        <label class="field"><span>Review countdown (seconds)</span>
+          <input type="number" id="f-reviewSeconds" min="3" max="60" />
+        </label>
+      </div>
+      <div class="actions">
+        <button class="primary" id="saveBtn">Save settings</button>
+        <span class="status" id="saveStatus"></span>
+      </div>
+    </div>
+
+    <!-- Knowledge base -->
+    <div class="card">
+      <h2>Knowledge base</h2>
+      <p class="hint">Re-pulls your GitHub + resume and re-embeds only what changed. Runs automatically
+        on a schedule; use this to refresh now (e.g. right after pushing a new project).</p>
+      <div class="actions">
+        <button class="primary" id="syncBtn">Sync now</button>
+        <button class="ghost" id="resyncBtn" title="Re-embed everything from scratch">Full re-index</button>
+        <button class="danger" id="clearBtn">Clear index</button>
+        <span class="status" id="syncStatus"></span>
+      </div>
+      <ul class="projects" id="projects"><li class="muted">Nothing indexed yet — add a GitHub username and Sync.</li></ul>
+    </div>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

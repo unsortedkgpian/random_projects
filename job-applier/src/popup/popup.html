@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="../../icons/icon48.png" alt="" />
+    <b>AI Job Applier</b>
+    <span class="dot" id="statusDot" title="setup status"></span>
+  </header>
+
+  <section id="setupBox" class="hide">
+    <div class="setup">
+      <b>Finish setup</b>
+      <p class="muted" id="setupMsg" style="margin:6px 0 8px">Add your Gemini API key, GitHub username and resume to start.</p>
+      <button class="primary" id="openOptions2" style="width:100%">Open Options</button>
+    </div>
+  </section>
+
+  <section id="detectBox">
+    <h3>This page</h3>
+    <div id="detected" class="hide">
+      <div class="job-title" id="dTitle"></div>
+      <div class="job-co" id="dCo"></div>
+      <div class="row">
+        <button class="primary" id="applyBtn">Apply on this page</button>
+        <button class="ghost" id="scanBtn" title="Re-scan">↻</button>
+      </div>
+    </div>
+    <div id="notDetected">
+      <p class="muted">No application form detected on this tab.</p>
+      <div class="row">
+        <button class="ghost" id="scanBtn2" style="flex:1">Scan this page</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>Knowledge base</h3>
+    <div class="stats">
+      <div class="stat"><b id="sProjects">–</b><span>projects</span></div>
+      <div class="stat"><b id="sChunks">–</b><span>chunks</span></div>
+      <div class="stat"><b id="sSync">–</b><span>last sync</span></div>
+    </div>
+  </section>
+
+  <section id="appsBox">
+    <h3>Recent applications</h3>
+    <ul class="apps" id="appsList"><li class="muted">None yet.</li></ul>
+  </section>
+
+  <footer>
+    <button class="primary" id="syncBtn">Sync now</button>
+    <button class="ghost" id="openOptions">Options</button>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

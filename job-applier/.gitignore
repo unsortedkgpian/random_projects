@@ -1,0 +1,17 @@
+# Secrets / local config (the extension stores keys in chrome.storage, never in the repo —
+# but keep this here so no one ever commits a stray key file)
+*.key
+secrets.json
+.env
+src/lib/local-config.js
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Build artifacts (none yet — this is a no-build, vanilla MV3 extension)
+dist/
+*.zip

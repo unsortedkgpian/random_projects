@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "AI Job Applier",
+  "version": "0.1.0",
+  "description": "Detects job application forms, asks permission, then auto-fills and writes RAG-grounded answers from your GitHub + resume using Gemini.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "notifications",
+    "alarms",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "AI Job Applier",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://boards.greenhouse.io/*",
+        "https://job-boards.greenhouse.io/*",
+        "https://*.greenhouse.io/*",
+        "https://jobs.lever.co/*",
+        "https://jobs.ashbyhq.com/*",
+        "https://*.ashbyhq.com/*",
+        "https://*.myworkdayjobs.com/*",
+        "https://www.linkedin.com/jobs/*"
+      ],
+      "js": [
+        "src/content/namespace.js",
+        "src/content/fieldmap.js",
+        "src/content/adapters/generic.js",
+        "src/content/adapters/greenhouse.js",
+        "src/content/adapters/lever.js",
+        "src/content/adapters/ashby.js",
+        "src/content/ui/banner.js",
+        "src/content/autofill.js",
+        "src/content/detector.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
